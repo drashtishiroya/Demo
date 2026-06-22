@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Presence | Bheda Global Group</title>
+    <link rel="icon" type="image/jpeg" href="logo-removebg-preview.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+</head>
+<body>
+
+    <div id="common-header"></div>
+
+    <section class="hero-banner-section">
+        <div class="container">
+            <h1>Global Presence</h1>
+            <p>Connecting source markets directly with high-demand destinations across borders</p>
+        </div>
+    </section>
+
+    <section class="presence-body-content">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            
+            <h2 class="section-sub-title">Our Strategic Operational Hubs</h2>
+
+            <div class="presence-grid-layout">
+                
+                <div id="live-world-map"></div>
+
+                <div class="ops-sidebar-panel">
+                    
+                    <div class="ops-white-card">
+                        <h3><i class="fa-solid fa-building-flag"></i> India Operations</h3>
+                        <div class="ops-desc-box">
+                            <strong>Gujarat Hub:</strong> Corporate Headquarters, centralized international supply chain control, and primary high-capacity sorting infrastructure.
+                        </div>
+                    </div>
+
+                    <div class="ops-white-card">
+                        <h3><i class="fa-solid fa-anchor"></i> Oman Operations</h3>
+                        <div class="ops-desc-box">
+                            <strong>Sohar & Muscat Desk:</strong> Strategic maritime clearing center, global trading desk, and custom metal scrap management yards.
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="target-markets-panel">
+                <h3 style="font-family: 'Montserrat', sans-serif; font-size: 20px; text-align: center; margin: 0 0 5px 0; color: #0a192f; font-weight: 700; text-transform: uppercase;">Target Markets</h3>
+                <p style="color: #64748b; font-size: 14px; text-align: center; margin: 0 0 5px 0;">We efficiently distribute bulk goods and logistics solutions across strategic global sectors</p>
+                
+                <div class="target-grid-system">
+                    <div class="target-white-card">
+                        <i class="fa-solid fa-gopuram"></i>
+                        <h4>Middle East</h4>
+                    </div>
+                    <div class="target-white-card">
+                        <i class="fa-solid fa-earth-asia"></i>
+                        <h4>Asia</h4>
+                    </div>
+                    <div class="target-white-card">
+                        <i class="fa-solid fa-ship"></i>
+                        <h4>Global Buyers</h4>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="common-footer"></div>
+    
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="common.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var map = L.map('live-world-map', {
+                center: [22.5, 69.0],
+                zoom: 4,
+                zoomControl: true,
+                scrollWheelZoom: false 
+            });
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            var indiaMarker = L.marker([22.2587, 71.1924]).addTo(map)
+                .bindPopup('<b style="font-family:Montserrat; color:#0a192f;">India Corporate HQ</b><br><span style="font-size:11px;">Gujarat, India</span>')
+                .openPopup(); 
+
+            var omanMarker = L.marker([23.5859, 58.4059]).addTo(map)
+                .bindPopup('<b style="font-family:Montserrat; color:#0a192f;">Oman (Sohar/Muscat)</b><br><span style="font-size:11px;">Strategic Trading Desk</span>');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Bheda Global Group</title>
+    <link rel="icon" type="image/jpeg" href="logo-removebg-preview.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+
+    <div id="common-header"></div>
+
+    <section style="padding: 80px 0;">
+        <div class="container" style="max-width: 1100px; margin: 0 auto; padding: 0 20px;">
+            <div class="section-title text-center" style="margin-bottom: 50px;">
+                <h2 style="font-family: 'Montserrat', sans-serif; font-size: 32px;">Connect With Us</h2>
+                <p>Reach out to our international trade desks for inquiries</p>
+            </div>
+            
+            <div class="contact-container">
+                <!-- Contact Details -->
+                <div>
+                    <div class="contact-box" style="margin-bottom: 20px;">
+                        <h3 style="margin-top:0;"><i class="fa-solid fa-flag" style="color: #3b82f6;"></i> India Office</h3>
+                        <p>Surat, Gujarat, India<br><strong>Phone:</strong> +91 76009 69366</p>
+                    </div>
+                    <div class="contact-box" style="margin-bottom: 20px;">
+                        <h3 style="margin-top:0;"><i class="fa-solid fa-globe" style="color: #10b981;"></i> Oman Office</h3>
+                        <p>Muscat, Sultanate of Oman<br><strong>Email:</strong> info@bhedaglobalgroup.com</p>
+                    </div>
+                </div>
+
+                <!-- Inquiry Form -->
+                <div class="contact-box">
+                    <form id="bhedaWhatsAppForm">
+                        <div class="form-group"><input type="text" id="custName" placeholder="Your Name" required></div>
+                        <div class="form-group"><input type="text" id="custCompany" placeholder="Company Name" required></div>
+                        <div class="form-group"><input type="text" id="custProduct" placeholder="Product Interested In" required></div>
+                        <div class="form-group"><textarea id="custMsg" rows="4" placeholder="Your Message..." required></textarea></div>
+                        <button type="submit" class="submit-btn"><i class="fa-brands fa-whatsapp"></i> Send via WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="common-footer"></div>
+<script>
+document.getElementById('bhedaWhatsAppForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('custName').value;
+    const company = document.getElementById('custCompany').value;
+    const product = document.getElementById('custProduct').value;
+    const msg = document.getElementById('custMsg').value;
+
+    const whatsappText = `*New Business Inquiry*%0A` +
+                         `*Name:* ${name}%0A` +
+                         `*Company:* ${company}%0A` +
+                         `*Product:* ${product}%0A` +
+                         `*Message:* ${msg}`;
+
+    const phoneNumber = "917600969366";
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${whatsappText}`;
+
+    window.open(whatsappUrl, '_blank');
+
+    alert("Thank you! Your inquiry has been submitted successfully. We are redirecting you to WhatsApp.");
+    
+    document.getElementById('bhedaWhatsAppForm').reset();
+});
+</script>
+      <script src="common.js"></script>
+</body>
+</html>

@@ -1,0 +1,1374 @@
+/* ==========================================================================
+   1. Core Reset & Global Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root { 
+    --primary-color: #0a192f; 
+    --secondary-color: #112240;
+    --accent-color: #c5a85c; 
+    --light-bg: #f4f6f9; 
+    --dark-text: #1e293b; 
+    --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    --hover-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body { 
+    font-family: 'Open Sans', sans-serif; 
+    background-color: #fcfcfc; 
+    color: #333; 
+    line-height: 1.6; 
+}
+
+h1, h2, h3, .brand-main { 
+    font-family: 'Montserrat', sans-serif; 
+    font-weight: 600; 
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    
+}
+
+/* Helper Classes */
+.text-center { text-align: center; }
+.text-gold { color: var(--accent-color) !important; }
+
+/* ==========================================================================
+   2. Corporate Navbar Styles
+   ========================================================================== */
+.navbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px 6%; 
+    background-color: var(--primary-color); 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15); 
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.logo-frame {
+    width: 52px;
+    height: 52px;
+    background-color: #ffffff;
+    border-radius: 50%; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 2px solid var(--accent-color); 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.nav-logo {
+    width: 90%;
+    height: 90%;
+    object-fit: contain; 
+}
+
+.brand-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.brand-main { 
+    color: #ffffff; 
+    font-size: 20px; 
+    font-weight: 700;
+    letter-spacing: 1.5px; 
+    line-height: 1.2;
+}
+
+.brand-sub { 
+    color: var(--accent-color); 
+    font-size: 10px; 
+    font-weight: 600;
+    letter-spacing: 0.8px; 
+}
+
+.nav-links { 
+    display: flex; 
+    list-style: none; 
+    align-items: center; 
+}
+
+.nav-links li { 
+    margin-left: 22px; 
+}
+
+.nav-links a { 
+    text-decoration: none; 
+    color: #cbd5e1; 
+    font-size: 14px; 
+    font-weight: 500; 
+    padding: 6px 0;
+    transition: var(--transition); 
+}
+
+.nav-links a:hover, 
+.nav-links a.active { 
+    color: var(--accent-color); 
+    border-bottom: 2px solid var(--accent-color); 
+}
+
+/* ==========================================================================
+   3. Hero Section
+   ========================================================================== */
+.hero-banner {
+    position: relative;
+    min-height: 75vh;
+    background: linear-gradient(rgba(10, 25, 47, 0.8), rgba(10, 25, 47, 0.85)), url('hero-shipping.jpg') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 100px 20px;
+}
+
+.hero-content { 
+    position: relative; 
+    z-index: 2; 
+    max-width: 850px; 
+}
+
+.hero-tagline { 
+    color: var(--accent-color); 
+    text-transform: uppercase; 
+    letter-spacing: 3px; 
+    font-size: 14px; 
+    font-weight: 600;
+    display: block; 
+    margin-bottom: 20px; 
+}
+
+.hero-banner h1 { 
+    font-size: 48px; 
+    color: #ffffff;
+    letter-spacing: 2px;
+    margin-bottom: 15px; 
+    line-height: 1.2;
+}
+
+.hero-desc { 
+    font-size: 20px; 
+    color: #cbd5e1; 
+    margin-bottom: 40px; 
+    font-weight: 300;
+}
+
+.hero-cta {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   4. Buttons
+   ========================================================================== */
+.btn { 
+    display: inline-flex;
+    align-items: center;
+    justify-content: center; 
+    padding: 14px 32px; 
+    border-radius: 4px; 
+    text-decoration: none; 
+    font-weight: 600; 
+    font-size: 14px; 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px;
+    transition: var(--transition); 
+}
+
+.btn-primary { 
+    background-color: var(--accent-color); 
+    color: var(--primary-color); 
+    border: 2px solid var(--accent-color);
+}
+
+.btn-primary:hover { 
+    background-color: #b5964b; 
+    border-color: #b5964b;
+    transform: translateY(-2px); 
+}
+
+.btn-secondary { 
+    border: 2px solid #fff; 
+    color: #fff; 
+}
+
+.btn-secondary:hover { 
+    background-color: #fff; 
+    color: var(--primary-color); 
+    transform: translateY(-2px); 
+}
+
+/* ==========================================================================
+   5. General Section & Common Grid Settings
+   ========================================================================== */
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 { font-size: 32px; color: var(--primary-color); position: relative; padding-bottom: 15px; text-transform: uppercase; letter-spacing: 1px; }
+.section-title h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background-color: var(--accent-color); }
+.section-title p { color: #64748b; font-size: 15px; margin-top: 10px; }
+
+.about-grid, .leader-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+.about-box, .leader-card { background-color: var(--light-bg); padding: 40px 30px; border-radius: 6px; border-top: 4px solid var(--primary-color); }
+.icon-wrap, .leader-avatar { font-size: 35px; color: var(--accent-color); margin-bottom: 20px; }
+.leader-avatar { width: 80px; height: 80px; background: var(--primary-color); display: flex; align-items: center; justify-content: center; border-radius: 50%; margin: 0 auto 25px; }
+
+.companies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; }
+.company-card { background: #fff; padding: 35px 20px; text-align: center; border-radius: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+.company-card i { font-size: 40px; color: var(--primary-color); margin-bottom: 20px; }
+.location-tag { display: inline-block; font-size: 12px; padding: 3px 12px; background: #e2e8f0; border-radius: 20px; font-weight: 600; margin-top: 10px; }
+
+.sectors-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+.sector-badge { background: var(--light-bg); padding: 14px 28px; border-radius: 4px; font-weight: 600; border-left: 3px solid var(--accent-color); display: flex; gap: 10px; align-items: center; }
+
+/* ==========================================================================
+   6. Home Page New Custom Sections Style (Premium Overhauls)
+   ========================================================================== */
+/* --- About Short Intro --- */
+.about-intro-section {
+    background: #f8fafc;
+    padding: 80px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+.company-short-text {
+    font-size: 20px;
+    max-width: 850px;
+    margin: 20px auto 0 auto;
+    color: #475569;
+    line-height: 1.8;
+    font-weight: 400;
+}
+
+/* --- Core Business Cards Grid --- */
+.core-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+.core-card {
+    background: #ffffff;
+    padding: 40px 25px;
+    border-radius: 6px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid #edf2f7;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+.core-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary-color);
+    transition: var(--transition);
+}
+.core-card:hover::before {
+    background: var(--accent-color);
+    height: 6px;
+}
+.core-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--hover-shadow);
+}
+.card-icon {
+    font-size: 38px;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+.core-card h3 {
+    font-size: 18px;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+.core-card p {
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* --- Product Highlights Badges --- */
+.product-highlights-section {
+    background: #f8fafc;
+    padding: 80px 0;
+}
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+.highlight-item {
+    background: #ffffff;
+    padding: 22px;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: 600;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: var(--card-shadow);
+    color: var(--primary-color);
+    border: 1px solid #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: var(--transition);
+}
+.highlight-item i {
+    color: var(--accent-color);
+    font-size: 18px;
+}
+.highlight-item:hover {
+    transform: scale(1.04);
+    border-color: var(--accent-color);
+    box-shadow: var(--hover-shadow);
+}
+
+/* --- Why Choose Us (Corporate Row Checkbox style) --- */
+.why-choose-section {
+    padding: 80px 0;
+}
+.why-choose-section .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.why-choose-section .benefit-card {
+    background: #ffffff;
+    border-left: 4px solid var(--accent-color);
+    padding: 20px;
+    box-shadow: var(--card-shadow);
+    border-radius: 0 6px 6px 0;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+.why-choose-section .benefit-card i {
+    color: #10b981; /* Premium Green Check icon */
+    font-size: 18px;
+}
+
+/* --- Quick Contact Panel with Form Layout --- */
+.quick-contact-section {
+    background: #f1f5f9;
+    padding: 80px 0;
+}
+.quick-contact-section .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: stretch;
+}
+.contact-info {
+    background: var(--primary-color);
+    color: #ffffff;
+    padding: 45px 35px;
+    border-radius: 6px;
+    box-shadow: var(--card-shadow);
+}
+.contact-info h3 {
+    font-size: 24px;
+    color: #ffffff;
+    margin-bottom: 12px;
+}
+.contact-info p {
+    color: #94a3b8;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+.contact-form-container {
+    background: #ffffff;
+    padding: 45px 35px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--card-shadow);
+}
+.contact-form-container h3 {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 25px;
+}
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    margin-bottom: 15px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 14px;
+    transition: var(--transition);
+}
+.contact-form input:focus, 
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(197, 168, 92, 0.2);
+}
+
+/* ==========================================================================
+   7. Products Inner Catalog Styling (Remains Intact)
+   ========================================================================== */
+.products-section { background-color: var(--light-bg); }
+.products-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+.product-catalog-card { background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border: 1px solid #e2e8f0; display: flex; flex-direction: column; transition: var(--transition); }
+.product-catalog-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+.prod-img-wrapper { width: 100%; height: 220px; overflow: hidden; }
+.prod-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.product-catalog-card:hover .prod-img-wrapper img { transform: scale(1.06); }
+.prod-card-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
+.prod-header { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #edf2f7; }
+.prod-header i { color: var(--accent-color); font-size: 22px; }
+.prod-header h3 { font-size: 18px; color: var(--primary-color); }
+.prod-desc { font-size: 14px; color: #64748b; margin-bottom: 20px; min-height: 60px; }
+.prod-details h4 { font-size: 12px; text-transform: uppercase; color: var(--primary-color); margin-bottom: 8px; letter-spacing: 0.5px; }
+.items-list { font-size: 14px; color: #475569; margin-bottom: 15px; line-height: 1.6; }
+.tag-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.app-tag { font-size: 11px; background-color: #f1f5f9; color: var(--primary-color); padding: 3px 10px; border-radius: 4px; font-weight: 600; }
+
+.full-width-card { grid-column: 1 / -1; background: linear-gradient(135deg, #0a192f 0%, #112240 100%); color: #fff; border: none; }
+.full-width-card .prod-header h3 { color: #fff; }
+.full-width-card .prod-desc { color: #94a3b8; }
+.full-width-card .prod-header { border-bottom: 1px solid rgba(255,255,255,0.1); }
+.services-inline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-top: 10px; }
+.service-tag { font-size: 14px; color: #e2e8f0; display: flex; align-items: center; gap: 8px; }
+.service-tag i { color: var(--accent-color); }
+
+/* Legacy Layouts Compatibility */
+.why-choose-us { background-color: var(--primary-color); color: #fff; padding: 50px; border-radius: 8px; margin-top: 40px; }
+.presence-section { background: linear-gradient(rgba(10,25,47,0.9), rgba(10,25,47,0.9)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200') no-repeat center center/cover; color: #fff; }
+.presence-cards { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 40px; }
+.p-card { background: rgba(255,255,255,0.05); padding: 30px 60px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
+.info-item { display: flex; gap: 20px; margin-bottom: 25px; }
+.info-item i { font-size: 22px; color: var(--accent-color); }
+footer { background-color: var(--primary-color); color: #94a3b8; padding: 40px 0; }
+.footer-tagline { color: var(--accent-color); font-size: 13px; font-style: italic; margin-top: 5px; }
+.footer-divider { width: 80px; height: 1px; background: rgba(255,255,255,0.1); margin: 15px auto; }
+
+/* ==========================================================================
+   8. Floating WhatsApp Button
+   ========================================================================== */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366; 
+    color: #fff !important;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 35px;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: var(--transition);
+}
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 2px 5px 15px rgba(0, 0, 0, 0.3);
+    color: #fff;
+}
+.my-whatsapp-icon { margin-top: 0px; }
+
+/* ==========================================================================
+   9. Unified Media Queries (Responsive Layouts)
+   ========================================================================== */
+@media (max-width: 992px) {
+    .navbar { flex-direction: column; gap: 15px; padding: 15px 2%; }
+    .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; }
+    .nav-links li { margin-left: 10px; margin-right: 10px; }
+    .full-width-card { grid-column: auto; }
+    .quick-contact-section .contact-wrapper { grid-template-columns: 1fr; gap: 30px; }
+}
+
+@media (max-width: 768px) {
+    .hero-banner h1 { font-size: 32px; }
+    .hero-desc { font-size: 16px; }
+    .hero-cta { flex-direction: column; gap: 12px; }
+    .section-title h2 { font-size: 26px; }
+    .whatsapp-float { width: 50px; height: 50px; bottom: 20px; right: 20px; font-size: 28px; }
+}
+
+  .leader-img-frame {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            background: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .leader-img-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .leader-img-frame i {
+            font-size: 60px;
+            color: var(--accent-color);
+        }
+        .leader-title-badge {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .leader-card h3 {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+        .leader-bio {
+            color: #475569;
+            font-size: 14.5px;
+            line-height: 1.8;
+            text-align: justify;
+            margin-top: 15px;
+        }
+        .leader-card {
+            background: #ffffff;
+            border-top: 4px solid var(--primary-color);
+            box-shadow: var(--card-shadow);
+            padding: 45px 35px;
+            transition: var(--transition);
+        }
+        .leader-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-top-color: var(--accent-color);
+        }
+
+   
+        .companies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .company-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            text-align: left; /* ટેક્સ્ટ ડાબી બાજુ રાખવાથી પ્રોફેશનલ લાગશે */
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid var(--primary-color);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .company-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-top-color: var(--accent-color);
+        }
+        .company-card-top {
+            margin-bottom: 20px;
+        }
+        .company-card i {
+            font-size: 36px;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            display: block;
+        }
+        .company-card h3 {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        .location-tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 3px 12px;
+            background: #e2e8f0;
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+        .company-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            border-top: 1px solid #f1f5f9;
+            padding-top: 15px;
+        }
+        .company-features li {
+            font-size: 14px;
+            color: #475569;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .company-features li i {
+            font-size: 12px;
+            color: #10b981; /* Premium Green Check */
+            margin-bottom: 0;
+            display: inline-block;
+        }
+                .items-list {
+            color: #334155 !important;
+            font-size: 14px !important;
+            line-height: 1.6 !important;
+            margin-bottom: 15px !important;
+        }
+        .scrap-sub-section {
+            background: #f8fafc;
+            border-left: 3px solid var(--accent-color);
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border-radius: 0 6px 6px 0;
+        }
+        .scrap-sub-section h5 {
+            margin: 0 0 5px 0;
+            color: var(--primary-color);
+            font-size: 14.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .scrap-sub-section p {
+            margin: 0;
+            font-size: 13.5px;
+            color: #475569;
+        }
+        .spice-badge-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px; /* બોક્સ વચ્ચેની જગ્યા */
+    margin-top: 12px;
+    margin-bottom: 15px;
+}
+
+/* સિંગલ નાનું બોક્સ (Unique Mini Badge) */
+.spice-box {
+    display: inline-block;
+    background: #f8fafc; /* એકદમ પ્રીમિયમ લાઈટ ગ્રે કલર */
+    color: #334155; /* ડાર્ક કોર્પોરેટ ટેક્સ્ટ કલર */
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 6px; /* સહેજ રાઉન્ડેડ ખૂણા */
+    border: 1px solid #e2e8f0; /* આછી બોર્ડર */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02); /* સોફ્ટ શેડો */
+    transition: all 0.25s ease;
+}
+
+/* માઉસ ઉપર લઈ જતાં થતી પ્રીમિયમ ઇફેક્ટ (Hover Effect) */
+.spice-box:hover {
+    background: var(--primary-color, #0a192f); /* તમારી થીમનો મેઈન બ્લુ કલર */
+    color: #ffffff; /* ટેક્સ્ટ વ્હાઇટ થઈ જશે */
+    border-color: var(--primary-color, #0a192f);
+    transform: translateY(-2px); /* બોક્સ થોડું ઉપર ઉઠશે */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+ .process-section-title {
+            margin-bottom: 35px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .process-section-title h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-color, #0a192f);
+            margin: 0;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+        .premium-process-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .premium-process-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border-color: var(--accent-color, #ffaa00);
+        }
+        .step-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 45px;
+            font-weight: 700;
+            color: #f1f5f9;
+            position: absolute;
+            top: -5px;
+            right: 15px;
+            z-index: 1;
+            transition: color 0.3s ease;
+        }
+        .premium-process-card:hover .step-number {
+            color: #e2e8f0;
+        }
+        .card-icon-wrapper {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .premium-process-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--primary-color, #0a192f);
+            margin: 0 0 10px 0;
+            position: relative;
+            z-index: 2;
+        }
+        .premium-process-card p {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+         
+        .presence-grid-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 35px;
+            align-items: stretch; /* બંને બાજુની હાઇટ સરખી રાખવા */
+            margin-top: 40px;
+        }
+
+        /* 🌍 નવો પ્રીમિયમ લાઇટ-ગ્રે એન્ડ કોર્પોરેટ મેપ બોક્સ */
+        .map-wrapper {
+            background: #ffffff; /* બ્લેક કલર હટાવીને પ્રીમિયમ વ્હાઇટ કર્યો */
+            border-radius: 12px;
+            padding: 30px 20px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* હાઇ-ક્વોલિટી વર્લ્ડ નકશો જે ક્લીન બ્લુપ્રિન્ટ જેવો લુક આપશે */
+        .world-map-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0.85; /* નકશો એકદમ સ્પષ્ટ દેખાશે */
+            filter: grayscale(1) brightness(0.95); /* સોફ્ટ કોર્પોરેટ ગ્રે ઇફેક્ટ */
+            pointer-events: none;
+        }
+
+        /* લોકેશન પિન્સ માટેનું માળખું */
+        .map-pin {
+            position: absolute;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        /* 📍 ઓમાન પિનની એકદમ પરફેક્ટ પોઝિશન (નકશા મુજબ મિડલ-ઈસ્ટ પર) */
+        .pin-oman {
+            top: 47%;
+            left: 58.5%;
+        }
+
+        /* 📍 ઇન્ડિયા પિનની એકદમ પરફેક્ટ પોઝિશન (ગુજરાત-ઇન્ડિયા લોકેશન પર) */
+        .pin-india {
+            top: 46%;
+            left: 67.5%;
+        }
+
+        /* આકર્ષક પિન ડોટ (થીમ કલર ડાર્ક નેવી-બ્લુ સાથે ગોલ્ડ બોર્ડર) */
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            background-color: #0a192f; /* મેઈન થીમ બ્લુ */
+            border: 3px solid #ffaa00; /* ગોલ્ડ રિંગ */
+            border-radius: 50%;
+            position: relative;
+            z-index: 5;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        /* પિંગિંગ પલ્સ એનિમેશન ઈફેક્ટ */
+        .pin-pulse {
+            position: absolute;
+            top: -13px;
+            left: -13px;
+            height: 40px;
+            width: 40px;
+            border: 2px solid #ffaa00;
+            border-radius: 50%;
+            animation: pin-pulsate 2s ease-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes pin-pulsate {
+            0% { transform: scale(0.2); opacity: 0.0; }
+            50% { opacity: 0.7; }
+            100% { transform: scale(1.2); opacity: 0.0; }
+        }
+
+        /* સ્મૂથ અને પ્રીમિયમ ટૂલટિપ્સ (કાર્ડ લુક) */
+        .pin-tooltip {
+            position: absolute;
+            background: #0a192f; /* ડાર્ક પ્રીમિયમ થીમ */
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            pointer-events: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pin-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 5px;
+            border-style: solid;
+            border-color: #0a192f transparent transparent transparent;
+        }
+
+        /* 📋 જમણી બાજુના ઇન્ફોર્મેશન કાર્ડ્સની સુંદર ડિઝાઇન */
+        .side-info-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .presence-info-card {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .presence-info-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .presence-info-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 17px;
+            font-weight: 700;
+            color: #0a192f;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 10px;
+        }
+
+        .location-container-box {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-left: 3px solid #ffaa00;
+            font-size: 13.5px;
+            color: #334155;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .location-container-box i {
+            color: #ffaa00;
+            margin-top: 3px;
+        }
+
+        /* ટાર્ગેટ માર્કેટ્સ બેજીસ */
+        .market-badge-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .market-badge {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            transition: all 0.25s ease;
+        }
+
+        .market-badge:hover {
+            background: #0a192f;
+            color: #ffffff;
+            border-color: #0a192f;
+        }
+
+        /* રિસ્પોન્સિવ લેઆઉટ */
+        @media (max-width: 992px) {
+            .presence-grid-layout {
+                grid-template-columns: 1fr;
+            }
+            .map-wrapper {
+                min-height: 380px;
+            }
+        }
+         /* --- CERTIFICATIONS PREMIUM GRID CSS --- */
+        .cert-grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .premium-cert-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 30px 25px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .premium-cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.06);
+        }
+
+        .cert-icon-box {
+            width: 55px;
+            height: 55px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .premium-cert-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color, #0a192f);
+            margin: 0 0 12px 0;
+            line-height: 1.4;
+        }
+
+        .premium-cert-card p {
+            font-size: 13.5px;
+            color: #475569;
+            line-height: 1.6;
+            margin: 0 0 15px 0;
+        }
+
+        .cert-badge-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* કેટેગરી વાઇઝ યુનિક બોર્ડર કલર્સ */
+        .cat-registration { border-top: 4px solid #3b82f6; } /* Blue */
+        .cat-license { border-top: 4px solid #10b981; }      /* Green */
+        .cat-trade { border-top: 4px solid #f59e0b; }        /* Gold/Amber */
+        .cat-quality { border-top: 4px solid #ef4444; }      /* Red */
+
+           /* --- PREMIUM GALLERY CSS --- */
+        .filter-menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            background: #ffffff;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            padding: 8px 18px;
+            font-size: 13.5px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-color, #0a192f);
+            color: #ffffff;
+            border-color: var(--primary-color, #0a192f);
+        }
+
+        .premium-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* હોવર ઇફેક્ટ સાથેનું પ્રીમિયમ કાર્ડ */
+        .gallery-card {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .gallery-img-box {
+            width: 100%;
+            height: 300px; /* હાઇટ વધારીને મોટી કરી */
+            overflow: hidden;
+            position: relative;
+            background: #f1f5f9;
+        }
+
+        .gallery-img-box img {
+            /* width: 100%;
+            height: 100%; */
+            object-fit: cover; /* ફોટો કપાય નહીં અને સ્ક્વેરમાં ફિટ થાય */
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover .gallery-img-box img {
+            transform: scale(1.08);
+        }
+
+        /* ઇમેજ પર ઉપર દેખાતું નાનું ટૅગ */
+        .gallery-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(10, 25, 47, 0.85);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(4px);
+        }
+
+        .gallery-info {
+            padding: 18px;
+        }
+
+        .gallery-info h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-color, #0a192f);
+            margin: 0 0 6px 0;
+        }
+
+        .gallery-info p {
+            font-size: 13px;
+            color: #64748b;
+            line-height: 1.5;
+            margin: 0;
+        }
+  .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .blog-card {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            border-color: #cbd5e1;
+        }
+
+        .blog-meta {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ffaa00; /* Accent Color */
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .blog-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 19px;
+            color: #0a192f;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .blog-card p {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .read-more-btn {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0a192f;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .read-more-btn:hover { color: #ffaa00; }
+
+        .contact-container { display: grid; grid-template-columns: 1fr 1.5fr; gap: 40px; margin-top: 40px; }
+        .contact-box { background: #f8fafc; padding: 30px; border-radius: 8px; border: 1px solid #e2e8f0; }
+        .form-group { margin-bottom: 15px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 4px; box-sizing: border-box; }
+        .submit-btn { background: #0a192f; color: white; border: none; padding: 15px; width: 100%; border-radius: 4px; cursor: pointer; font-weight: 700; transition: 0.3s; }
+        .submit-btn:hover { background: #1e293b; }
+          /* 🏙️ TOP BANNER STYLE (Trade Process પેજ જેવું સેમ ટુ સેમ) */
+        .hero-banner-section {
+            background: linear-gradient(rgba(10, 25, 47, 0.85), rgba(10, 25, 47, 0.95)), 
+                        url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1600&q=80') no-repeat center center/cover;
+            padding: 80px 0;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .hero-banner-section h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+        }
+
+        .hero-banner-section p {
+            font-size: 15px;
+            color: #cbd5e1;
+            max-width: 600px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* ⚪ MAIN BODY SECTION (એકદમ ક્લીન લાઇટ યુઆઈ) */
+        .presence-body-content {
+            background-color: #f8fafc; 
+            padding: 60px 0 80px 0;
+            font-family: 'Open Sans', sans-serif;
+            color: #334155;
+        }
+
+        .section-sub-title {
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 22px;
+            color: #0a192f;
+            font-weight: 700;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+        }
+
+        .presence-grid-layout {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        /* 🌍 REAL MAP CONTAINER FIX */
+        #live-world-map {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            height: 480px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            z-index: 1;
+        }
+
+        /* 📋 RIGHT INFOGRAPHIC PANEL */
+        .ops-sidebar-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .ops-white-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 22px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .ops-white-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0a192f;
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ops-white-card h3 i {
+            color: #ffaa00;
+        }
+
+        .ops-desc-box {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #475569;
+            background: #f8fafc;
+            padding: 12px 15px;
+            border-left: 3px solid #0a192f;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* 🎯 TARGET MARKETS GRID BLOCK */
+        .target-markets-panel {
+            margin-top: 45px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .target-grid-system {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .target-white-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 25px;
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .target-white-card:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+            border-color: #ffaa00;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .target-white-card i {
+            font-size: 30px;
+            color: #0a192f;
+            margin-bottom: 12px;
+        }
+
+        .target-white-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            font-size: 15px;
+            color: #0a192f;
+            font-weight: 700;
+        }
+
+        @media (max-width: 992px) {
+            .presence-grid-layout { grid-template-columns: 1fr; }
+            #live-world-map { height: 350px; }
+        }
